@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#E8F2FC">
+  <title>Ezy-Clean · Share Your Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Light theme */
+      --bg:           #E8F2FC;
+      --card-bg:      #FFFFFF;
+      --card-border:  rgba(0, 0, 0, 0.055);
+      --text:         #1A1430;
+      --muted:        #6B7280;
+
+      /* Brand palette */
+      --purple:       #5B2D8E;
+      --purple-light: #7c3aed;
+      --purple-dim:   rgba(91, 45, 142, 0.08);
+      --purple-glow:  rgba(91, 45, 142, 0.28);
+      --yellow:       #F5C700;
+      --yellow-dark:  #e6b800;
+      --yellow-glow:  rgba(245, 199, 0, 0.38);
+      --teal:         #009AB5;
+      --teal-dark:    #007d93;
+      --teal-dim:     rgba(0, 154, 181, 0.09);
+      --teal-glow:    rgba(0, 154, 181, 0.28);
+      --green:        #059669;
+      --green-dim:    rgba(5, 150, 105, 0.09);
+      --red:          #E11D48;
+      --red-dim:      rgba(225, 29, 72, 0.07);
+      --red-glow:     rgba(225, 29, 72, 0.22);
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Background ───────────────────────────────────────────────────── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(160deg, #DCF0FC 0%, #EBF3FF 45%, #F0EAF9 100%);
+    }
+
+    /* Subtle glass-shine streaks — evokes clean windows */
+    .bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,0.55) 0%, transparent 40%),
+        linear-gradient(290deg, rgba(245,199,0,0.06) 0%, transparent 50%);
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: drift linear infinite;
+    }
+
+    .bg-orb-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(0,154,181,0.18) 0%, transparent 70%);
+      top: -200px; left: -140px;
+      animation-duration: 30s;
+    }
+    .bg-orb-2 {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, rgba(91,45,142,0.12) 0%, transparent 70%);
+      bottom: -140px; right: -100px;
+      animation-duration: 36s;
+      animation-delay: -14s;
+    }
+    .bg-orb-3 {
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(245,199,0,0.14) 0%, transparent 70%);
+      top: 38%; right: 8%;
+      animation-duration: 24s;
+      animation-delay: -8s;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0)        scale(1);    }
+      25%  { transform: translate(20px, -30px)  scale(1.04); }
+      50%  { transform: translate(-16px, 24px)  scale(0.96); }
+      75%  { transform: translate(30px, 14px)   scale(1.02); }
+      100% { transform: translate(0, 0)         scale(1);    }
+    }
+
+    /* ── Layout ───────────────────────────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 32px;
+    }
+
+    /* ── Card — mobile base ───────────────────────────────────────────── */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 22px 34px;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.04),
+        0 12px 40px rgba(91,45,142,0.10),
+        0 32px 64px rgba(0,0,0,0.06);
+      animation: cardIn 0.65s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+
+    /* ── Logo ─────────────────────────────────────────────────────────── */
+    .logo {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .logo-img {
+      width: 160px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ── Divider ──────────────────────────────────────────────────────── */
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E5E7EB 40%, #E5E7EB 60%, transparent);
+      margin-bottom: 24px;
+    }
+
+    /* ── Screens ──────────────────────────────────────────────────────── */
+    .screen { display: none; }
+    .screen.active {
+      display: block;
+      animation: screenIn 0.38s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    /* ── Typography — mobile base ─────────────────────────────────────── */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 400;
+      margin-bottom: 26px;
+    }
+
+    /* ── Thumb Buttons ────────────────────────────────────────────────── */
+    .thumb-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .thumb-btn {
+      border: 1.5px solid transparent;
+      border-radius: 18px;
+      padding: 28px 14px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.22s ease,
+                  background 0.22s ease,
+                  border-color 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 96px;
+    }
+
+    .thumb-btn:active { transform: scale(0.94) !important; transition-duration: 0.1s; }
+
+    .thumb-icon {
+      font-size: 40px;
+      line-height: 1;
+      display: block;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .thumb-btn:hover .thumb-icon { transform: scale(1.12) rotate(-5deg); }
+
+    .thumb-up {
+      background: rgba(0,154,181,0.07);
+      border-color: rgba(0,154,181,0.22);
+      color: var(--teal-dark);
+    }
+    .thumb-up:hover {
+      background: rgba(0,154,181,0.13);
+      border-color: rgba(0,154,181,0.5);
+      box-shadow: 0 4px 24px rgba(0,154,181,0.18);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .thumb-down {
+      background: rgba(225,29,72,0.06);
+      border-color: rgba(225,29,72,0.18);
+      color: var(--red);
+    }
+    .thumb-down:hover {
+      background: rgba(225,29,72,0.11);
+      border-color: rgba(225,29,72,0.4);
+      box-shadow: 0 4px 24px rgba(225,29,72,0.14);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    /* ── Happy Screen ─────────────────────────────────────────────────── */
+    .big-emoji {
+      font-size: 56px;
+      display: block;
+      margin-bottom: 12px;
+      animation: emojiPop 0.55s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes emojiPop {
+      from { transform: scale(0) rotate(-15deg); }
+      to   { transform: scale(1) rotate(0deg);   }
+    }
+
+    .stars {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+    .star {
+      color: var(--yellow);
+      font-size: 22px;
+      animation: starPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .star:nth-child(1) { animation-delay: 0.04s; }
+    .star:nth-child(2) { animation-delay: 0.09s; }
+    .star:nth-child(3) { animation-delay: 0.14s; }
+    .star:nth-child(4) { animation-delay: 0.19s; }
+    .star:nth-child(5) { animation-delay: 0.24s; }
+    @keyframes starPop {
+      from { opacity: 0; transform: scale(0) rotate(-25deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg);   }
+    }
+
+    /* Google review button — brand yellow */
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, #F5C700 0%, #e6b800 100%);
+      color: #1a0e00;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border-radius: 14px;
+      margin-top: 22px;
+      box-shadow: 0 6px 24px var(--yellow-glow);
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .google-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(245,199,0,0.48);
+    }
+    .google-btn:active { transform: scale(0.97); transition-duration: 0.1s; }
+
+    .google-g {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: conic-gradient(#4285F4 90deg, #34A853 90deg 180deg, #FBBC05 180deg 270deg, #EA4335 270deg);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .hint {
+      text-align: center;
+      color: #9CA3AF;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    /* ── Feedback Form ────────────────────────────────────────────────── */
+    .form-row { margin-bottom: 11px; }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      padding: 14px 15px;
+      background: #F8FAFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-row input::placeholder,
+    .form-row textarea::placeholder { color: #B0BAC9; }
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--teal);
+      background: #FAFEFF;
+      box-shadow: 0 0 0 3px rgba(0,154,181,0.12);
+    }
+    .form-row textarea {
+      resize: none;
+      min-height: 112px;
+      line-height: 1.6;
+    }
+
+    /* Submit button — brand purple */
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 17px 22px;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.22s ease, opacity 0.2s;
+      box-shadow: 0 6px 24px var(--purple-glow);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(91,45,142,0.36);
+    }
+    .submit-btn:active { transform: scale(0.97); transition-duration: 0.1s; }
+    .submit-btn.loading { opacity: 0.65; pointer-events: none; }
+
+    /* ── Thanks Screen ────────────────────────────────────────────────── */
+    .check-wrap {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(5,150,105,0.09);
+      border: 2px solid rgba(5,150,105,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: var(--green);
+      margin-bottom: 20px;
+      animation: popIn 0.55s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* ── Back link ────────────────────────────────────────────────────── */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #9CA3AF;
+      font-size: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 14px;
+      padding: 12px 8px;
+      transition: color 0.18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .back-btn:hover { color: var(--teal); }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    .footer {
+      margin-top: 16px;
+      font-size: 11px;
+      color: rgba(26,20,48,0.28);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Burst particles ──────────────────────────────────────────────── */
+    .burst {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 200;
+      animation: burstOut var(--dur, 0.7s) ease-out forwards;
+    }
+    @keyframes burstOut {
+      to { transform: translate(var(--tx,0), var(--ty,0)) scale(0); opacity: 0; }
+    }
+
+    /* ── Desktop enhancements ─────────────────────────────────────────── */
+    @media (min-width: 481px) {
+      .page { padding: 32px 20px 40px; }
+      .card {
+        padding: 36px 32px 40px;
+        border-radius: 28px;
+      }
+      h1 { font-size: 27px; }
+      .sub { margin-bottom: 30px; }
+      .thumb-btn { padding: 30px 16px 24px; }
+      .logo-img { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+
+<!-- Page -->
+<div class="page">
+  <div class="card">
+
+    <!-- Logo -->
+    <div class="logo">
+      <img src="brand/ezy-logo.jpg" alt="Ezy-Clean" class="logo-img">
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── Screen 1 · Gate ────────────────────────────────────────────── -->
+    <div class="screen active" id="screen-gate">
+      <h1>How did we do today?</h1>
+      <p class="sub">We'd love to hear about your window cleaning experience — it only takes a second.</p>
+      <div class="thumb-row">
+        <button class="thumb-btn thumb-up" id="btn-happy" onclick="goHappy(this)">
+          <span class="thumb-icon">👍</span>
+          <span>Happy</span>
+        </button>
+        <button class="thumb-btn thumb-down" onclick="goSad()">
+          <span class="thumb-icon">👎</span>
+          <span>Not Happy</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Screen 2 · Happy ───────────────────────────────────────────── -->
+    <div class="screen" id="screen-happy">
+      <span class="big-emoji">✨</span>
+      <div class="stars">
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+      </div>
+      <h1>That's brilliant!</h1>
+      <p class="sub">Glad your windows are sparkling! Could you spare 2 minutes to share your experience on Google? It genuinely helps our small team grow.</p>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJ_a9vlBsv30cRLMt7pSDV2Tg"
+         target="_blank"
+         rel="noopener"
+         class="google-btn">
+        <div class="google-g"></div>
+        Leave Us a Google Review
+      </a>
+      <p class="hint">Opens in Google Maps · takes about 2 minutes</p>
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+
+    <!-- ── Screen 3 · Unhappy → Form ─────────────────────────────────── -->
+    <div class="screen" id="screen-sad">
+      <h1>We're sorry to hear that</h1>
+      <p class="sub">Please tell us what went wrong — we'll personally look into it and make things right.</p>
+      <form id="feedback-form" onsubmit="submitForm(event)" novalidate>
+        <!-- FormSubmit: replace 'YOUR_EMAIL@example.com' with the business owner's email -->
+        <input type="hidden" name="_subject" value="Ezy-Clean: Customer Feedback">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="form-row">
+          <input type="text"  name="name"  placeholder="Your Name *"    required autocomplete="name">
+        </div>
+        <div class="form-row">
+          <input type="tel"   name="phone" placeholder="Phone Number"   autocomplete="tel">
+        </div>
+        <div class="form-row">
+          <input type="email" name="email" placeholder="Email Address"  autocomplete="email">
+        </div>
+        <div class="form-row">
+          <textarea name="message" placeholder="What could we have done better? *" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">Send Feedback</button>
+      </form>
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+
+    <!-- ── Screen 4 · Thanks ─────────────────────────────────────────── -->
+    <div class="screen" id="screen-thanks">
+      <div class="check-wrap">✓</div>
+      <h1>Thank you</h1>
+      <p class="sub">We've received your feedback and will be in touch very soon. Every comment helps us improve.</p>
+      <button class="back-btn" onclick="goBack()">← Start over</button>
+    </div>
+
+  </div><!-- /card -->
+
+  <p class="footer">© 2025 Ezy-Clean &nbsp;·&nbsp; ezy-clean.co.uk</p>
+</div><!-- /page -->
+
+<script>
+  /* ── Screen management ─────────────────────────────────────────────── */
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function goBack() { show('screen-gate'); }
+  function goSad()  { show('screen-sad');  }
+
+  /* ── Burst effect — brand colours ─────────────────────────────────── */
+  function burst(x, y) {
+    const palette = ['#F5C700','#5B2D8E','#009AB5','#ffffff','#fde68a','#c4b5fd'];
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('div');
+      p.className = 'burst';
+      const angle = (i / 24) * 360;
+      const dist  = 60 + Math.random() * 90;
+      const size  = 5 + Math.random() * 6;
+      const dur   = (0.5 + Math.random() * 0.45).toFixed(2) + 's';
+      p.style.cssText = `
+        left:${x}px; top:${y}px;
+        width:${size}px; height:${size}px;
+        background:${palette[Math.floor(Math.random()*palette.length)]};
+        --tx:${(Math.cos(angle*Math.PI/180)*dist).toFixed(1)}px;
+        --ty:${(Math.sin(angle*Math.PI/180)*dist).toFixed(1)}px;
+        --dur:${dur};
+      `;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1200);
+    }
+  }
+
+  function goHappy(btn) {
+    const r = btn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+    setTimeout(() => show('screen-happy'), 220);
+  }
+
+  /* ── Form submission ───────────────────────────────────────────────── */
+  function submitForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn  = document.getElementById('submit-btn');
+
+    const nameOk = form.name.value.trim();
+    const msgOk  = form.message.value.trim();
+    form.name.style.borderColor    = nameOk ? '#E2E8F0' : '#E11D48';
+    form.message.style.borderColor = msgOk  ? '#E2E8F0' : '#E11D48';
+    if (!nameOk || !msgOk) return;
+
+    btn.classList.add('loading');
+    btn.textContent = 'Sending…';
+
+    /* ──────────────────────────────────────────────────────────────────
+       FormSubmit.co — replace 'YOUR_EMAIL@example.com' below with the
+       Ezy-Clean business owner's email. Free, no backend needed.
+    ─────────────────────────────────────────────────────────────────── */
+    fetch('https://formsubmit.co/ajax/chao@macaws.ai', {
+      method:  'POST',
+      body:    new FormData(form),
+      headers: { Accept: 'application/json' }
+    })
+    .then(() => show('screen-thanks'))
+    .catch(() => show('screen-thanks'));
+  }
+</script>
+</body>
+</html>
